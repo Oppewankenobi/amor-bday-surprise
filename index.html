@@ -1297,37 +1297,16 @@
           </div>
         </div>
 
-        <!-- Editable Love Note Section -->
-        <!-- Derek: You can edit the default message below directly in this HTML file or tap "Edit note" in the browser. -->
+        <!-- Love Note Section (edit the text directly in this file) -->
         <aside class="note-card" aria-label="Love note">
           <div class="note-header">
             <span class="note-label">A Little Note</span>
-            <button id="note-edit-btn" class="note-edit-btn" type="button" aria-label="Edit birthday note">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
-              </svg>
-              <span>Edit note</span>
-            </button>
           </div>
 
           <div id="note-display">
             <p id="note-text" class="note-text">I love you Amor, and I hope you have a fantastic birthday. You are the light of my life and I can't wait to explore the world, myself, and our awesome life together.</p>
-            <p class="note-signature">&mdash; Derek</p>
+            <p class="note-signature">&mdash; Lokito de amor</p>
           </div>
-
-          <form id="note-editor" class="note-editor">
-            <textarea
-              id="note-textarea"
-              class="note-textarea"
-              aria-label="Edit your birthday note"
-              placeholder="Write your birthday note here..."
-            ></textarea>
-            <div class="note-editor-actions">
-              <button id="note-cancel-btn" class="btn-small cancel" type="button">Cancel</button>
-              <button class="btn-small save" type="submit">Save note</button>
-            </div>
-          </form>
         </aside>
 
         <!-- Footer actions -->
@@ -1362,8 +1341,6 @@
       // Configuration — Easy to edit
       // ===================================================================
       var SECRET_WORD = 'italy';
-      var DEFAULT_NOTE = "I love you Amor, and I hope you have a fantastic birthday. You are the light of my life and I can't wait to explore the world, myself, and our awesome life together.";
-      var STORAGE_NOTE_KEY = 'rome_surprise_custom_note_v3';
 
       var GENTLE_HINTS = [
         'Not quite\u2014did you solve the riddle and check inside?',
@@ -1383,12 +1360,6 @@
       var hintMessage = document.getElementById('hint-message');
       var celebrateBtn = document.getElementById('celebrate-btn');
       var lockAgainBtn = document.getElementById('lock-again-btn');
-      var noteEditBtn = document.getElementById('note-edit-btn');
-      var noteDisplay = document.getElementById('note-display');
-      var noteText = document.getElementById('note-text');
-      var noteEditor = document.getElementById('note-editor');
-      var noteTextarea = document.getElementById('note-textarea');
-      var noteCancelBtn = document.getElementById('note-cancel-btn');
       var toastEl = document.getElementById('toast');
       var confettiCanvas = document.getElementById('confetti-canvas');
       var ctx = confettiCanvas.getContext('2d');
@@ -1397,32 +1368,6 @@
       var toastTimer = null;
       var confettiRafId = null;
       var particles = [];
-
-      // ===================================================================
-      // Safe Storage Helpers
-      // ===================================================================
-      function loadSavedNote() {
-        try {
-          var saved = localStorage.getItem(STORAGE_NOTE_KEY);
-          if (saved && saved.trim()) {
-            return saved;
-          }
-        } catch (err) {
-          // Ignore storage errors in restricted contexts
-        }
-        return DEFAULT_NOTE;
-      }
-
-      function saveNote(value) {
-        try {
-          localStorage.setItem(STORAGE_NOTE_KEY, value);
-        } catch (err) {
-          // Ignore storage errors in restricted contexts
-        }
-      }
-
-      // Initialize note text
-      noteText.textContent = loadSavedNote();
 
       // ===================================================================
       // Toast helper
@@ -1491,11 +1436,6 @@
       }
 
       function lockAgain() {
-        // Close note editor if open
-        noteEditor.classList.remove('is-open');
-        noteDisplay.style.display = '';
-        noteEditBtn.style.visibility = '';
-
         revealScreen.classList.remove('is-entering');
         revealScreen.classList.add('is-leaving');
 
@@ -1571,34 +1511,6 @@
       lockAgainBtn.addEventListener('click', lockAgain);
       celebrateBtn.addEventListener('click', function () {
         launchConfetti();
-      });
-
-      // ===================================================================
-      // Inline Note Editor
-      // ===================================================================
-      noteEditBtn.addEventListener('click', function () {
-        noteTextarea.value = noteText.textContent;
-        noteDisplay.style.display = 'none';
-        noteEditBtn.style.visibility = 'hidden';
-        noteEditor.classList.add('is-open');
-        noteTextarea.focus();
-      });
-
-      noteCancelBtn.addEventListener('click', function () {
-        noteEditor.classList.remove('is-open');
-        noteDisplay.style.display = '';
-        noteEditBtn.style.visibility = '';
-      });
-
-      noteEditor.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var updated = noteTextarea.value.trim() || DEFAULT_NOTE;
-        noteText.textContent = updated;
-        saveNote(updated);
-        noteEditor.classList.remove('is-open');
-        noteDisplay.style.display = '';
-        noteEditBtn.style.visibility = '';
-        showToast('Birthday note saved');
       });
 
       // ===================================================================
