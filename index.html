@@ -232,6 +232,24 @@
       margin: 0 auto 24px;
     }
 
+    .clue-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .clue-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
     .olive-divider {
       display: flex;
       align-items: center;
@@ -1018,9 +1036,10 @@
 
         <p class="eyebrow">A Birthday Surprise</p>
         <h1 id="lock-heading" class="lock-title">Happy Birthday!</h1>
-        <p class="lock-teaser">
-          Find the sculpture, use it to unlock the surprise!
-        </p>
+        <div class="lock-teaser">
+          <span class="clue-label">Clue N&ordm; 1</span>
+          <p class="clue-text">I have pages but no story, your face but not your best side, and stamps from everywhere you&rsquo;ve been. Your first clue is waiting inside.</p>
+        </div>
 
         <div class="olive-divider" aria-hidden="true">
           <span class="line"></span>
@@ -1327,9 +1346,9 @@
       var STORAGE_NOTE_KEY = 'rome_surprise_custom_note_v3';
 
       var GENTLE_HINTS = [
-        'Not quite\u2014check the little sculpture!',
-        'Close! The little sculpture has the secret word.',
-        'Still locked\u2014take another peek at the little sculpture clue.'
+        'Not quite\u2014did you solve the riddle and check inside?',
+        'Close! Follow every clue all the way to the little sculpture.',
+        'Still locked\u2014the little sculpture holds the secret word.'
       ];
 
       // ===================================================================
@@ -1491,7 +1510,7 @@
         var attempt = secretInput.value.trim().toLowerCase();
 
         if (!attempt) {
-          hintMessage.textContent = 'Enter the secret word from the little sculpture clue.';
+          hintMessage.textContent = 'Follow the clues to find the secret word.';
           hintMessage.classList.add('is-visible');
           secretInput.classList.add('is-error');
           triggerShake(secretInput);
