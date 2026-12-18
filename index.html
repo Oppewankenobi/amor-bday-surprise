@@ -251,7 +251,8 @@
     }
 
     .clue-instruction {
-      margin-top: 14px;
+      max-width: 340px;
+      margin: 0 auto 14px;
       font-size: 0.92rem;
       line-height: 1.55;
       color: var(--ink-muted);
@@ -1046,7 +1047,6 @@
         <div class="lock-teaser">
           <span class="clue-label">Clue N&ordm; 1</span>
           <p class="clue-text">I have pages but no story, your face but not your best side, and stamps from everywhere you&rsquo;ve been. Your first clue is waiting inside.</p>
-          <p class="clue-instruction">Follow the clues until you reach the sculpture, then use its word to unlock your surprise.</p>
         </div>
 
         <div class="olive-divider" aria-hidden="true">
@@ -1059,6 +1059,8 @@
           </svg>
           <span class="line right"></span>
         </div>
+
+        <p class="clue-instruction">Follow the clues until you reach the sculpture, then use its word to unlock your surprise.</p>
 
         <form id="unlock-form" class="unlock-form" novalidate autocomplete="off">
           <div class="input-wrap">
